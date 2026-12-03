@@ -1,310 +1,443 @@
-\documentclass[tikz,border=1pt]{standalone}
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,shapes.geometric}
-\definecolor{ink}{HTML}{1A2433}
-\definecolor{steel}{HTML}{21506F}
-\definecolor{machinetop}{HTML}{B3D9F2}
-\definecolor{machineleft}{HTML}{66A9D6}
-\definecolor{machineright}{HTML}{2E77AE}
-\definecolor{agvbody}{HTML}{FFD54F}
-\definecolor{stationbody}{HTML}{4F6D7A}
-\definecolor{loadedblue}{HTML}{0072B2}
-\definecolor{emptyorange}{HTML}{E69F00}
-\definecolor{transfergreen}{HTML}{009E73}
-\definecolor{jobmagenta}{HTML}{D81B60}
-\definecolor{selectamber}{HTML}{FFC107}
-\definecolor{pale}{HTML}{F2F6FA}
-\definecolor{fieldA}{HTML}{EAF4FB}
-\definecolor{fieldB}{HTML}{F3EAF9}
-\definecolor{headerA}{HTML}{1565C0}
-\definecolor{headerB}{HTML}{7B1FA2}
+\usetikzlibrary{arrows.meta,shapes.geometric,patterns}
+
+% Unified publication palette (harmonized with Fig. 2)
+\definecolor{ink}{HTML}{142539}
+\definecolor{muted}{HTML}{485A70}
+\definecolor{steel}{HTML}{38556F}
+\definecolor{edge}{HTML}{B8C7D6}
+\definecolor{paper}{HTML}{F6F9FC}
+
+\definecolor{opBlue}{HTML}{0072B2}
+\definecolor{machOrange}{HTML}{D96B08}
+\definecolor{agvTeal}{HTML}{009E73}
+\definecolor{ruleGold}{HTML}{B87D00}
+\definecolor{wsViolet}{HTML}{6E4BB8}
+\definecolor{jobCoral}{HTML}{C92A56}
+\definecolor{agvAmber}{HTML}{F4C542}
+\definecolor{stationSlate}{HTML}{4A6375}
+
 \begin{document}
-\begin{tikzpicture}[y=-1cm,x=1cm,font=\sffamily\fontsize{7.5}{9.2}\selectfont,
-  every node/.style={inner sep=0.6pt},
-  ar/.style={-{Latex[length=1.4mm,width=1.0mm]},line width=0.55pt,draw=ink},
-  route/.style={loadedblue,line width=1.15pt,rounded corners=4pt},
-  routea/.style={route,-{Latex[length=1.5mm,width=1.1mm]}},
-  routeempty/.style={emptyorange,dashed,line width=1.15pt,rounded corners=4pt},
-  routeemptya/.style={routeempty,-{Latex[length=1.5mm,width=1.1mm]}},
-  transferline/.style={transfergreen,line width=1.1pt},
-  panel/.style={draw=black!55,line width=0.5pt,fill=white},
-  lab/.style={text=ink},
-  title/.style={lab,anchor=west,font=\bfseries\fontsize{8.4}{10}\selectfont},
+\begin{tikzpicture}[x=1cm,y=-1cm,
+  font=\sffamily\fontsize{7.6}{9.2}\selectfont,
+  every node/.style={text=ink,inner sep=0.8pt},
+  panel/.style={draw=edge,line width=0.55pt,fill=white,rounded corners=4pt},
+  title/.style={anchor=west,text=ink,font=\sffamily\bfseries\fontsize{8.8}{10.4}\selectfont},
+  ar/.style={-{Latex[length=1.45mm,width=1.0mm]},line width=0.6pt,draw=steel},
+  priorar/.style={-{Latex[length=1.35mm,width=0.95mm]},line width=0.65pt,draw=ruleGold!90!black,dash pattern=on 2.2pt off 1.4pt},
+  route/.style={opBlue,line width=1.2pt,rounded corners=4pt},
+  routea/.style={route,-{Latex[length=1.6mm,width=1.15mm]}},
+  routeempty/.style={machOrange,dashed,line width=1.15pt,rounded corners=4pt},
+  routeemptya/.style={routeempty,-{Latex[length=1.6mm,width=1.15mm]}},
+  transferline/.style={agvTeal,line width=1.1pt},
+  stepbadge/.style={circle,fill=white,draw=ink,line width=0.5pt,inner sep=0pt,minimum size=3.4mm,font=\sffamily\bfseries\fontsize{6.2}{7.2}\selectfont},
+  smallbadge/.style={circle,fill=white,draw=ink,line width=0.4pt,inner sep=0pt,minimum size=2.6mm,font=\sffamily\bfseries\fontsize{5.6}{6.6}\selectfont},
 ]
 
+% ---------------- Reusable pics ----------------
 \tikzset{
-  pics/machine/.style={code={\begin{scope}[yscale=-1]
-    \fill[machinetop,draw=ink,line width=0.72pt]
-      (0,0.55) -- (0.60,0.28) -- (0,0.01) -- (-0.60,0.28) -- cycle;
-    \fill[machineleft,draw=ink,line width=0.72pt]
-      (-0.60,0.28) -- (0,0.01) -- (0,-0.41) -- (-0.60,-0.14) -- cycle;
-    \fill[machineright,draw=ink,line width=0.72pt]
-      (0,0.01) -- (0.60,0.28) -- (0.60,-0.14) -- (0,-0.41) -- cycle;
+  pics/machineA/.style={code={\begin{scope}[yscale=-1]
+    \fill[opBlue!18!white,draw=ink!85,line width=0.58pt]
+      (0,0.50) -- (0.56,0.24) -- (0,-0.02) -- (-0.56,0.24) -- cycle;
+    \fill[opBlue!44!white,draw=ink!85,line width=0.58pt]
+      (-0.56,0.24) -- (0,-0.02) -- (0,-0.40) -- (-0.56,-0.14) -- cycle;
+    \fill[opBlue!72!white,draw=ink!85,line width=0.58pt]
+      (0,-0.02) -- (0.56,0.24) -- (0.56,-0.14) -- (0,-0.40) -- cycle;
+  \end{scope}}},
+  pics/machineB/.style={code={\begin{scope}[yscale=-1]
+    \fill[wsViolet!16!white,draw=ink!85,line width=0.58pt]
+      (0,0.50) -- (0.56,0.24) -- (0,-0.02) -- (-0.56,0.24) -- cycle;
+    \fill[wsViolet!38!white,draw=ink!85,line width=0.58pt]
+      (-0.56,0.24) -- (0,-0.02) -- (0,-0.40) -- (-0.56,-0.14) -- cycle;
+    \fill[wsViolet!64!white,draw=ink!85,line width=0.58pt]
+      (0,-0.02) -- (0.56,0.24) -- (0.56,-0.14) -- (0,-0.40) -- cycle;
+  \end{scope}}},
+  pics/machineM/.style={code={\begin{scope}[yscale=-1]
+    \fill[machOrange!18!white,draw=ink!85,line width=0.55pt]
+      (0,0.50) -- (0.56,0.24) -- (0,-0.02) -- (-0.56,0.24) -- cycle;
+    \fill[machOrange!44!white,draw=ink!85,line width=0.55pt]
+      (-0.56,0.24) -- (0,-0.02) -- (0,-0.40) -- (-0.56,-0.14) -- cycle;
+    \fill[machOrange!70!white,draw=ink!85,line width=0.55pt]
+      (0,-0.02) -- (0.56,0.24) -- (0.56,-0.14) -- (0,-0.40) -- cycle;
   \end{scope}}},
   pics/agv/.style={code={\begin{scope}[yscale=-1]
-    \fill[fill=agvbody,draw=ink,line width=0.72pt,rounded corners=3.2pt]
-      (-0.78,-0.12) rectangle (0.78,0.20);
-    \draw[ink,line width=0.6pt] (-0.62,0.30) -- (0.62,0.30);
-    \fill[ink] (-0.34,-0.22) circle (0.10);
-    \fill[white] (-0.34,-0.22) circle (0.042);
-    \fill[ink] (0.34,-0.22) circle (0.10);
-    \fill[white] (0.34,-0.22) circle (0.042);
+    \fill[fill=agvAmber,draw=ink!85,line width=0.6pt,rounded corners=2.8pt]
+      (-0.74,-0.11) rectangle (0.74,0.19);
+    \draw[ink!85,line width=0.55pt] (-0.58,0.28) -- (0.58,0.28);
+    \fill[ink!90] (-0.34,-0.20) circle (0.095);
+    \fill[white] (-0.34,-0.20) circle (0.038);
+    \fill[ink!90] (0.34,-0.20) circle (0.095);
+    \fill[white] (0.34,-0.20) circle (0.038);
+  \end{scope}}},
+  pics/agvT/.style={code={\begin{scope}[yscale=-1]
+    \fill[fill=agvTeal!38!white,draw=ink!85,line width=0.58pt,rounded corners=2.8pt]
+      (-0.74,-0.11) rectangle (0.74,0.19);
+    \draw[ink!85,line width=0.52pt] (-0.58,0.28) -- (0.58,0.28);
+    \fill[ink!90] (-0.34,-0.20) circle (0.095);
+    \fill[white] (-0.34,-0.20) circle (0.038);
+    \fill[ink!90] (0.34,-0.20) circle (0.095);
+    \fill[white] (0.34,-0.20) circle (0.038);
   \end{scope}}},
   pics/station/.style={code={\begin{scope}[yscale=-1]
-    \fill[stationbody,draw=ink,line width=0.55pt] (-0.55,-0.06) rectangle (0.55,0.06);
-    \fill[stationbody,draw=ink,line width=0.50pt] (-0.50,-0.06) rectangle (-0.40,-0.34);
-    \fill[stationbody,draw=ink,line width=0.50pt] (0.40,-0.06) rectangle (0.50,-0.34);
-    \fill[transfergreen,draw=ink,line width=0.45pt] (-0.14,0.06) rectangle (0.14,0.30);
+    \fill[stationSlate,draw=ink!85,line width=0.5pt] (-0.52,-0.06) rectangle (0.52,0.06);
+    \fill[stationSlate,draw=ink!85,line width=0.45pt] (-0.46,-0.06) rectangle (-0.36,-0.32);
+    \fill[stationSlate,draw=ink!85,line width=0.45pt] (0.36,-0.06) rectangle (0.46,-0.32);
+    \fill[agvTeal,draw=ink!85,line width=0.45pt,rounded corners=0.6pt] (-0.14,0.06) rectangle (0.14,0.28);
   \end{scope}}},
   pics/job/.style={code={\begin{scope}[yscale=-1]
-    \fill[jobmagenta,draw=ink,line width=0.45pt] (-0.15,-0.15) rectangle (0.15,0.15);
-  \end{scope}}},
-  pics/switch/.style={code={\begin{scope}[yscale=-1]
-    \fill[white,draw=ink,line width=0.6pt,rounded corners=1.6pt]
-      (-0.62,-0.34) rectangle (0.62,0.34);
-    \draw[ink,line width=0.5pt] (0,-0.34) -- (0,-0.16);
-    \fill[ink] (0,-0.16) circle (0.055);
-    \fill[ink] (-0.38,0.22) circle (0.055);
-    \fill[ink] (0.00,0.26) circle (0.055);
-    \fill[ink] (0.38,0.22) circle (0.055);
-    \draw[selectamber,line width=1.2pt] (0,-0.16) -- (-0.36,0.19);
-  \end{scope}}},
-  pics/switch4/.style={code={\begin{scope}[yscale=-1]
-    \fill[white,draw=ink,line width=0.6pt,rounded corners=1.6pt]
-      (-0.62,-0.34) rectangle (0.62,0.34);
-    \draw[ink,line width=0.5pt] (0,-0.34) -- (0,-0.16);
-    \fill[ink] (0,-0.16) circle (0.055);
-    \fill[ink] (-0.45,0.20) circle (0.055);
-    \fill[ink] (-0.15,0.26) circle (0.055);
-    \fill[ink] (0.15,0.26) circle (0.055);
-    \fill[ink] (0.45,0.20) circle (0.055);
-    \draw[selectamber,line width=1.2pt] (0,-0.16) -- (-0.43,0.17);
+    \fill[jobCoral,draw=ink,line width=0.45pt,rounded corners=0.8pt] (-0.14,-0.14) rectangle (0.14,0.14);
   \end{scope}}},
   pics/operation/.style={code={\begin{scope}[yscale=-1]
-    \fill[pale,draw=ink,line width=0.55pt] (-0.46,-0.30) rectangle (0.46,0.30);
-    \fill[jobmagenta,draw=ink,line width=0.35pt] (-0.10,-0.10) rectangle (0.10,0.10);
+    \fill[opBlue!12!white,draw=ink!85,line width=0.55pt,rounded corners=1.2pt] (-0.42,-0.26) rectangle (0.42,0.26);
+    \fill[jobCoral,draw=ink,line width=0.38pt,rounded corners=0.5pt] (-0.11,-0.11) rectangle (0.11,0.11);
   \end{scope}}},
   pics/clock/.style={code={\begin{scope}[yscale=-1]
-    \draw[ink,line width=0.55pt] (0,0) circle (0.26);
-    \draw[ink,line width=0.55pt] (0,0.26) -- (0,0.36);
-    \draw[ink,line width=0.45pt] (0,0) -- (0,0.16);
-    \draw[ink,line width=0.45pt] (0,0) -- (0.12,0.00);
-    \fill[ink] (0,0) circle (0.025);
+    \draw[ink!85,line width=0.52pt,fill=white] (0,0) circle (0.24);
+    \draw[ink!85,line width=0.5pt] (0,0.24) -- (0,0.33);
+    \draw[ink!85,line width=0.48pt] (0,0) -- (0,0.14);
+    \draw[ink!85,line width=0.48pt] (0,0) -- (0.11,0.00);
+    \fill[ink!85] (0,0) circle (0.025);
   \end{scope}}},
   pics/battery/.style={code={\begin{scope}[yscale=-1]
-    \draw[ink,line width=0.55pt,fill=white] (-0.26,-0.16) rectangle (0.26,0.16);
-    \draw[ink,line width=0.45pt] (0.26,-0.06) -- (0.34,-0.06) -- (0.34,0.06) -- (0.26,0.06);
-    \draw[ink,line width=0.45pt] (-0.12,-0.08) -- (-0.12,0.08);
-    \draw[ink,line width=0.45pt] (0.00,-0.08) -- (0.00,0.08);
-    \draw[ink,line width=0.45pt] (0.12,-0.08) -- (0.12,0.08);
+    \draw[ink!85,line width=0.52pt,fill=white,rounded corners=0.6pt] (-0.25,-0.15) rectangle (0.25,0.15);
+    \draw[ink!85,line width=0.45pt] (0.25,-0.06) -- (0.33,-0.06) -- (0.33,0.06) -- (0.25,0.06);
+    \fill[machOrange!75!white] (-0.19,-0.09) rectangle (-0.09,0.09);
+    \fill[machOrange!75!white] (-0.05,-0.09) rectangle (0.05,0.09);
+    \fill[machOrange!75!white] (0.09,-0.09) rectangle (0.19,0.09);
   \end{scope}}},
   pics/pause/.style={code={\begin{scope}[yscale=-1]
-    \draw[ink,line width=0.55pt,fill=white] (0,0) circle (0.24);
-    \fill[ink] (-0.09,-0.11) rectangle (-0.03,0.11);
-    \fill[ink] (0.03,-0.11) rectangle (0.09,0.11);
+    \draw[ink!85,line width=0.52pt,fill=white] (0,0) circle (0.23);
+    \fill[ink!85] (-0.085,-0.10) rectangle (-0.025,0.10);
+    \fill[ink!85] (0.025,-0.10) rectangle (0.085,0.10);
   \end{scope}}},
   pics/tec/.style={code={\begin{scope}[yscale=-1]
-    \draw[ink,line width=0.55pt,fill=white] (-0.10,-0.13) rectangle (0.12,0.13);
-    \draw[ink,line width=0.5pt,-{Latex[length=1.1mm]}] (-0.56,0.00) -- (-0.10,0.00);
-    \draw[ink,line width=0.5pt,-{Latex[length=1.1mm]}] (0.12,0.00) -- (0.58,0.00);
+    \draw[ink!85,line width=0.5pt,fill=agvTeal!25!white,rounded corners=0.5pt] (-0.11,-0.12) rectangle (0.11,0.12);
+    \draw[ink!85,line width=0.5pt,-{Latex[length=1.05mm,width=0.8mm]}] (-0.50,0.00) -- (-0.12,0.00);
+    \draw[ink!85,line width=0.5pt,-{Latex[length=1.05mm,width=0.8mm]}] (0.12,0.00) -- (0.50,0.00);
   \end{scope}}},
 }
 
-% ---------------- frames ----------------
-\draw[panel] (0.15,0.15) rectangle (17.85,8.45);
-\draw[panel] (0.15,8.70) rectangle (8.55,13.35);
-\draw[panel] (8.75,8.70) rectangle (17.85,13.35);
+% ================= Panel frames =================
+\draw[panel] (0.15,0.15) rectangle (18.45,8.30);
+\draw[panel] (0.15,8.55) rectangle (8.95,13.55);
+\draw[panel] (9.15,8.55) rectangle (18.45,13.55);
 
-% ================= (a) =================
-\node[title] at (0.35,0.47) {(a) Shop overview};
+% ================= (a) Shop overview =================
+\node[title] at (0.40,0.44) {(a) Shop overview};
 
-\draw[black!35,line width=0.45pt,fill=fieldA,rounded corners=6pt]
-  (0.55,0.62) rectangle (8.65,8.15);
-\draw[black!35,line width=0.45pt,fill=fieldB,rounded corners=6pt]
-  (9.35,0.62) rectangle (17.45,8.15);
+% Workshop containers (symmetric around x = 9.30)
+\draw[draw=opBlue!35!white,line width=0.55pt,fill=opBlue!5!white,rounded corners=5pt]
+  (0.42,0.68) rectangle (8.82,8.05);
+\draw[draw=wsViolet!35!white,line width=0.55pt,fill=wsViolet!5!white,rounded corners=5pt]
+  (9.78,0.68) rectangle (18.18,8.05);
+
+% Hatched boundary strip
 \begin{scope}
-  \clip (8.66,0.62) rectangle (9.34,8.15);
-  \foreach \k in {-1.0,-0.89,...,9.4} {
-    \draw[steel!40,line width=0.3pt] (8.40,\k) -- (9.60,\k-1.20);
+  \clip (8.88,0.68) rectangle (9.72,8.05);
+  \foreach \k in {-1.2,-1.06,...,9.5} {
+    \draw[steel!30,line width=0.32pt] (8.55,\k) -- (10.05,\k-1.50);
   }
 \end{scope}
-\draw[steel!40,line width=0.35pt,fill=white,rounded corners=2pt]
-  (8.38,0.70) rectangle (9.62,1.12);
-\node[lab] at (9.00,0.91) {boundary};
+\draw[draw=edge,line width=0.45pt,fill=white,rounded corners=2.5pt]
+  (8.62,0.80) rectangle (9.98,1.22);
+\node[text=muted,font=\sffamily\fontsize{7.2}{8.6}\selectfont] at (9.30,1.01) {boundary};
 
-\draw[black!30,line width=0.35pt,fill=headerA,rounded corners=4pt]
-  (2.45,0.78) rectangle (7.45,1.18);
-\node[white] at (4.60,0.98)
-  {\bfseries\fontsize{7.8}{9.4}\selectfont Workshop 1};
-\draw[black!30,line width=0.35pt,fill=headerB,rounded corners=4pt]
-  (11.25,0.78) rectangle (16.25,1.18);
-\node[white] at (13.40,0.98)
-  {\bfseries\fontsize{7.8}{9.4}\selectfont Workshop 2};
+% Centered workshop header pills
+\draw[draw=opBlue!85!black,line width=0.4pt,fill=opBlue!88!black,rounded corners=4pt]
+  (2.72,0.81) rectangle (6.52,1.21);
+\node[white,font=\sffamily\bfseries\fontsize{8.0}{9.4}\selectfont] at (4.62,1.01) {Workshop 1};
 
-% route first
-\draw[routeemptya] (4.4,6.30) -- (3.60,5.95) -- (3.60,3.65) --
-  (3.60,2.75) -- (3.90,2.35);
-\draw[routea] (3.90,2.35) -- (3.90,3.30) -- (7.10,3.30) -- (7.45,4.10);
-\draw[transferline] (8.37,4.15) -- (9.56,4.15);
-\draw[transferline] (8.37,4.25) -- (9.56,4.25);
-\fill[transfergreen] (9.56,4.12) -- (9.56,4.28) -- (9.68,4.20) -- cycle;
-\draw[routeemptya] (13.15,6.30) -- (13.15,5.60) -- (9.72,5.60) -- (9.72,4.46);
-\draw[routea] (10.10,3.85) -- (10.10,3.40) -- (13.40,3.40) -- (13.40,3.75);
+\draw[draw=wsViolet!85!black,line width=0.4pt,fill=wsViolet!88!black,rounded corners=4pt]
+  (12.08,0.81) rectangle (15.88,1.21);
+\node[white,font=\sffamily\bfseries\fontsize{8.0}{9.4}\selectfont] at (13.98,1.01) {Workshop 2};
 
-% machines
-\foreach \xx in {2.2,4.4,6.6} {
-  \foreach \yy in {2.20,4.20} { \pic[scale=0.92] at (\xx,\yy) {machine}; }
-}
-\foreach \xx in {11.2,13.4,15.6} {
-  \foreach \yy in {2.20,4.20} { \pic[scale=0.92] at (\xx,\yy) {machine}; }
-}
-\node[lab] at (2.2,2.95) {M1}; \node[lab] at (4.4,2.95) {M2}; \node[lab] at (6.6,2.95) {M3};
-\node[lab] at (2.2,4.95) {M4}; \node[lab] at (4.4,4.95) {M5}; \node[lab] at (6.6,4.95) {M6};
-\node[lab] at (11.2,2.95) {M1}; \node[lab] at (13.4,2.95) {M2}; \node[lab] at (15.6,2.95) {M3};
-\node[lab] at (11.2,4.95) {M4}; \node[lab] at (13.4,4.95) {M5}; \node[lab] at (15.6,4.95) {M6};
+% ---- Routes (drawn beneath icons where appropriate) ----
+% 1) Source AGV A2 empty travel -> M2
+\draw[routeemptya] (4.15,6.22) -- (3.15,5.88) -- (3.15,2.28) -- (3.54,2.28);
+% 2) Source AGV loaded travel M2 -> u1
+\draw[routea] (4.72,2.28) -- (5.28,2.28) -- (5.28,3.30) -- (7.78,3.30) -- (7.78,3.88);
+% 3) Boundary transfer u1 -> u2
+\draw[transferline] (8.46,4.20) -- (10.02,4.20);
+\draw[transferline] (8.46,4.30) -- (10.02,4.30);
+\fill[agvTeal] (10.00,4.16) -- (10.00,4.34) -- (10.15,4.25) -- cycle;
+% Target AGV A5 empty travel -> u2 (enters cleanly from right aisle, avoiding u2 label)
+\draw[routeemptya] (14.45,6.22) -- (14.45,5.48) -- (11.35,5.48) -- (11.35,4.42) -- (11.12,4.42);
+% 4) Target AGV loaded travel u2 -> M11
+\draw[routea] (10.65,3.88) -- (10.65,3.30) -- (14.45,3.30) -- (14.45,3.72);
 
-% stations
-\pic[scale=0.85] at (7.90,4.20) {station}; \node[lab] at (7.90,4.88) {R1};
-\pic[scale=0.85] at (10.10,4.20) {station}; \node[lab] at (10.10,4.88) {R2};
-
-% AGVs
-\foreach \xx/\nn in {2.2/A1,4.4/A2,6.6/A3} {
-  \pic[scale=0.82] at (\xx,6.60) {agv}; \node[lab] at (\xx,7.05) {\nn};
-}
-\foreach \xx/\nn in {11.2/A4,13.4/A5,15.6/A6} {
-  \pic[scale=0.82] at (\xx,6.60) {agv}; \node[lab] at (\xx,7.05) {\nn};
-}
-
-% jobs
-\pic at (5.10,3.30) {job};
-\pic at (9.00,4.20) {job};
-
-% step numbers
-\foreach \x/\y/\n in {4.85/2.70/1, 7.90/3.58/2, 9.00/3.58/3, 14.25/3.80/4} {
-  \fill[white,draw=ink,line width=0.45pt] (\x,\y) circle (0.16);
-  \node[lab,font=\fontsize{6.2}{7.2}\selectfont] at (\x,\y) {\n};
-}
-
-% callout
-\pic[scale=0.55] at (13.20,5.35) {clock};
-\node[lab,anchor=west] at (13.60,5.23) {machine waits};
-\node[lab,anchor=west] at (13.60,5.48) {for a vehicle};
-
-% legend
-\draw[black!30,line width=0.35pt,fill=white,rounded corners=3pt]
-  (0.68,7.42) rectangle (6.40,7.94);
-\draw[route] (0.85,7.68) -- (1.35,7.68);
-\node[lab,anchor=west] at (1.42,7.68) {loaded};
-\draw[routeempty] (2.30,7.68) -- (2.80,7.68);
-\node[lab,anchor=west] at (2.87,7.68) {empty};
-\draw[transferline] (3.85,7.65) -- (4.35,7.65);
-\draw[transferline] (3.85,7.71) -- (4.35,7.71);
-\node[lab,anchor=west] at (4.42,7.68) {transfer};
-\fill[jobmagenta,draw=ink,line width=0.4pt] (5.48,7.53) rectangle (5.76,7.81);
-\node[lab,anchor=west] at (5.84,7.68) {job};
-
-% ================= (b) =================
-\node[title] at (0.35,8.98) {(b) Trip timeline};
-
-\draw[ink,line width=0.45pt,-{Latex[length=1.2mm]}] (3.2,10.10) -- (8.35,10.10);
-\foreach \x/\t in {3.2/0,4.8/20,6.4/40,8.0/60} {
-  \draw[black!40,line width=0.35pt] (\x,10.10) -- (\x,13.20);
-  \draw[ink,line width=0.35pt] (\x,10.10) -- (\x,10.02);
-  \node[lab] at (\x,9.90) {\t};
-}
-\node[lab] at (5.6,9.70) {time (s)};
-\draw[black!40,line width=0.35pt] (0.45,11.00) -- (8.35,11.00);
-\draw[black!40,line width=0.35pt] (0.45,11.75) -- (8.35,11.75);
-\draw[black!40,line width=0.35pt] (0.45,12.50) -- (8.35,12.50);
-
-\node[lab,anchor=west] at (0.45,10.55) {source AGV};
-\node[lab,anchor=west,align=left] at (0.45,11.38) {boundary\\transfer};
-\node[lab,anchor=west] at (0.45,12.13) {target AGV};
-\node[lab,anchor=west] at (0.45,12.90) {AGV};
-
-\draw[emptyorange,line width=0.4pt,dashed,fill=emptyorange!12!white] (3.20,10.38) rectangle (4.16,10.72);
-\fill[loadedblue!45!white,draw=loadedblue,line width=0.4pt] (4.16,10.38) rectangle (5.60,10.72);
-
-\fill[transfergreen!65!white,draw=transfergreen,line width=0.4pt] (5.60,11.22) rectangle (6.40,11.56);
-
-\fill[pale,draw=ink,line width=0.35pt] (6.40,11.96) rectangle (7.04,12.30);
-\pic[scale=0.34] at (6.62,12.13) {clock};
-\fill[loadedblue!45!white,draw=loadedblue,line width=0.4pt] (7.04,11.96) rectangle (8.00,12.30);
-
-\draw[emptyorange,line width=0.4pt,dashed,fill=emptyorange!12!white] (3.20,12.74) rectangle (4.00,13.08);
-\fill[loadedblue!45!white,draw=loadedblue,line width=0.4pt] (4.00,12.74) rectangle (5.44,13.08);
-
-\foreach \x/\y/\n in {3.68/10.55/1,4.88/10.55/2,6.00/11.39/3,7.52/12.13/4,3.60/12.91/1,4.72/12.91/2} {
-  \fill[white,draw=ink,line width=0.35pt] (\x,\y) circle (0.105);
-  \node[lab,font=\fontsize{6.0}{7.2}\selectfont] at (\x,\y) {\n};
-}
-
-% ================= (c) =================
-\node[title] at (9.00,8.98) {(c) Decisions and objective};
-
-\draw[ink,line width=0.55pt,rounded corners=3pt,fill=white]
-  (8.95,9.18) rectangle (17.80,9.85);
-\fill[white] (12.10,9.14) rectangle (14.50,9.40);
-\node[lab,font=\fontsize{5.4}{6.6}\selectfont] at (13.30,9.27) {rule selector agent};
-\draw[ink,line width=0.45pt] (9.40,9.42) -- (11.10,9.42);
-\draw[ink,line width=0.45pt] (12.08,9.42) -- (14.58,9.42);
-\draw[ink,line width=0.45pt] (15.50,9.42) -- (17.20,9.42);
-\draw[ar] (10.25,9.42) -- (10.25,9.49);
-\draw[ar] (13.74,9.42) -- (13.74,9.49);
-\draw[ar] (15.50,9.42) -- (15.50,9.49);
-
-\foreach \x/\t/\sel in {9.40/EFT/0,10.25/LWR/1,11.10/MWR/0,
-  12.08/SPT/0,12.91/LPE/0,13.74/STT/1,14.58/MRT/0,
-  15.50/NEAR/1,16.35/EARLY/0,17.20/LEAST/0} {
-  \ifnum\sel=1
-    \fill[selectamber!70!white,draw=ink,line width=0.5pt] (\x-0.40,9.49) rectangle (\x+0.40,9.75);
+% ---- Machines (active M2 & M11 highlighted; inactive gently muted for visual focus) ----
+\foreach \xx/\lbl/\act in {1.90/M1/0, 4.15/M2/1, 6.40/M3/0} {
+  \ifnum\act=1
+    \pic[scale=0.92] at (\xx,2.25) {machineA};
+    \node[font=\sffamily\bfseries\fontsize{7.8}{9.2}\selectfont] at (\xx,2.93) {\lbl};
   \else
-    \fill[white,draw=ink,line width=0.4pt] (\x-0.40,9.49) rectangle (\x+0.40,9.75);
+    \begin{scope}[opacity=0.45]
+      \pic[scale=0.90] at (\xx,2.25) {machineA};
+    \end{scope}
+    \node[text=muted] at (\xx,2.92) {\lbl};
   \fi
-  \node[lab,font=\fontsize{5.0}{6.2}\selectfont] at (\x,9.62) {\t};
+}
+\foreach \xx/\lbl in {1.90/M4, 4.15/M5, 6.40/M6} {
+  \begin{scope}[opacity=0.45]
+    \pic[scale=0.90] at (\xx,4.25) {machineA};
+  \end{scope}
+  \node[text=muted] at (\xx,4.92) {\lbl};
+}
+\foreach \xx/\lbl in {12.20/M7, 14.45/M8, 16.70/M9} {
+  \begin{scope}[opacity=0.45]
+    \pic[scale=0.90] at (\xx,2.25) {machineB};
+  \end{scope}
+  \node[text=muted] at (\xx,2.92) {\lbl};
+}
+\foreach \xx/\lbl/\act in {12.20/M10/0, 14.45/M11/1, 16.70/M12/0} {
+  \ifnum\act=1
+    \pic[scale=0.92] at (\xx,4.25) {machineB};
+    \node[font=\sffamily\bfseries\fontsize{7.8}{9.2}\selectfont] at (\xx,4.93) {\lbl};
+  \else
+    \begin{scope}[opacity=0.45]
+      \pic[scale=0.90] at (\xx,4.25) {machineB};
+    \end{scope}
+    \node[text=muted] at (\xx,4.92) {\lbl};
+  \fi
 }
 
-\pic[scale=0.85] at (10.25,10.60) {operation};
-\pic[scale=0.72] at (13.30,10.60) {machine};
-\pic[scale=0.72] at (16.35,10.60) {agv};
-\node[lab] at (10.25,11.11) {operation};
-\node[lab] at (13.30,11.11) {machine};
-\node[lab] at (16.35,11.11) {AGV};
+% ---- Load/unload stations ----
+\pic[scale=0.84] at (7.95,4.25) {station};
+\node at (7.95,4.88) {$u_1$ (L/U)};
+\pic[scale=0.84] at (10.65,4.25) {station};
+\node at (10.65,4.88) {$u_2$ (L/U)};
 
-\draw[ar] (10.25,9.85) -- (10.25,10.33);
-\draw[ar] (13.30,9.85) -- (13.30,10.22);
-\draw[ar] (16.35,9.85) -- (16.35,10.37);
-
-\draw[black!45,line width=0.5pt,fill=steel!30!white,rounded corners=6pt]
-  (9.80,11.46) rectangle (16.80,11.86);
-\node[lab] at (13.30,11.66) {joint action};
-
-\draw[ar] (13.30,11.86) -- (13.30,11.98);
-
-\draw[black!45,line width=0.4pt] (9.80,11.98) rectangle (16.80,12.60);
-\node[lab,anchor=west] at (9.92,12.12) {S$_1$};
-\node[lab,anchor=west] at (9.92,12.42) {S$_2$};
-\fill[steel!25!white,draw=ink,line width=0.2pt] (10.45,12.06) rectangle (11.80,12.18);
-\fill[selectamber!50!white,draw=ink,line width=0.2pt] (12.00,12.06) rectangle (13.35,12.18);
-\fill[steel!25!white,draw=ink,line width=0.2pt] (13.55,12.06) rectangle (14.90,12.18);
-\fill[selectamber!50!white,draw=ink,line width=0.2pt] (15.10,12.06) rectangle (16.45,12.18);
-\fill[selectamber!50!white,draw=ink,line width=0.2pt] (10.45,12.36) rectangle (11.90,12.48);
-\fill[steel!25!white,draw=ink,line width=0.2pt] (12.10,12.36) rectangle (13.55,12.48);
-\fill[selectamber!50!white,draw=ink,line width=0.2pt] (13.75,12.36) rectangle (15.20,12.48);
-\fill[steel!25!white,draw=ink,line width=0.2pt] (15.40,12.36) rectangle (16.45,12.48);
-
-\foreach \x in {11.05,12.55,14.05,15.55} {
-  \draw[black!35,line width=0.45pt] (\x-0.30,12.66) -- (\x+0.30,12.66);
-  \fill[selectamber] (\x,12.66) circle (0.05);
+% ---- AGVs (active A2 & A5 highlighted; inactive gently muted) ----
+\foreach \xx/\nn/\act in {1.90/A1/0, 4.15/A2/1, 6.40/A3/0} {
+  \ifnum\act=1
+    \pic[scale=0.82] at (\xx,6.55) {agv};
+    \node[font=\sffamily\bfseries\fontsize{7.8}{9.2}\selectfont] at (\xx,6.99) {\nn};
+  \else
+    \begin{scope}[opacity=0.45]
+      \pic[scale=0.80] at (\xx,6.55) {agv};
+    \end{scope}
+    \node[text=muted] at (\xx,6.98) {\nn};
+  \fi
 }
-\pic[scale=0.60] at (11.05,12.84) {clock};
-\node[lab] at (11.05,13.14) {C$_{\max}$};
-\pic[scale=0.60] at (12.55,12.84) {battery};
-\node[lab] at (12.55,13.14) {$\bar{E}_{\mathrm{proc}}$};
-\pic[scale=0.60] at (14.05,12.84) {pause};
-\node[lab] at (14.05,13.14) {$E_{\mathrm{idle}}$};
-\pic[scale=0.60] at (15.55,12.84) {tec};
-\node[lab] at (15.55,13.14) {$T_{\mathrm{trans}}$};
+\foreach \xx/\nn/\act in {12.20/A4/0, 14.45/A5/1, 16.70/A6/0} {
+  \ifnum\act=1
+    \pic[scale=0.82] at (\xx,6.55) {agv};
+    \node[font=\sffamily\bfseries\fontsize{7.8}{9.2}\selectfont] at (\xx,6.99) {\nn};
+  \else
+    \begin{scope}[opacity=0.45]
+      \pic[scale=0.80] at (\xx,6.55) {agv};
+    \end{scope}
+    \node[text=muted] at (\xx,6.98) {\nn};
+  \fi
+}
+
+% ---- Job workpieces on route ----
+\pic at (6.52,3.30) {job};
+\pic at (9.30,4.25) {job};
+
+% ---- Step badges (aligned 1-to-1 with panel b) ----
+\node[stepbadge] at (3.15,3.55) {1};
+\node[stepbadge] at (5.65,3.30) {2};
+\node[stepbadge] at (9.30,3.70) {3};
+\node[stepbadge] at (13.10,3.30) {4};
+
+% ---- Callout: machine waits for vehicle (with subtle leader to M11) ----
+\draw[steel!65,densely dotted,line width=0.55pt] (15.10,5.12) -- (14.78,4.72);
+\fill[steel!75] (14.78,4.72) circle (0.045);
+\draw[draw=edge,line width=0.45pt,fill=white,rounded corners=3pt]
+  (14.88,5.12) rectangle (17.92,5.84);
+\pic[scale=0.58] at (15.22,5.48) {clock};
+\node[anchor=west,align=left,text=muted,font=\sffamily\fontsize{7.0}{8.4}\selectfont]
+  at (15.54,5.48) {machine waits\\for a vehicle};
+
+% ---- Legend pill inside Workshop 1 ----
+\draw[draw=edge,line width=0.45pt,fill=white,rounded corners=3pt]
+  (0.65,7.36) rectangle (6.65,7.88);
+\draw[route] (0.85,7.62) -- (1.35,7.62);
+\node[anchor=west] at (1.44,7.62) {loaded};
+\draw[routeempty] (2.40,7.62) -- (2.90,7.62);
+\node[anchor=west] at (2.99,7.62) {empty};
+\draw[transferline] (3.92,7.59) -- (4.42,7.59);
+\draw[transferline] (3.92,7.65) -- (4.42,7.65);
+\node[anchor=west] at (4.51,7.62) {transfer};
+\fill[jobCoral,draw=ink,line width=0.4pt,rounded corners=0.6pt] (5.68,7.49) rectangle (5.94,7.75);
+\node[anchor=west] at (6.04,7.62) {job};
+
+% ================= (b) Trip timeline =================
+\node[title] at (0.40,8.85) {(b) Trip timeline};
+
+% Subtle group shading bands
+\fill[opBlue!4!white,rounded corners=2pt] (0.38,9.95) rectangle (8.72,12.38);
+\fill[opBlue!60!white,rounded corners=1pt] (0.38,9.95) rectangle (0.48,12.38);
+\node[anchor=west,text=opBlue!80!black,font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont]
+  at (0.60,10.16) {Cross-workshop};
+
+\fill[agvTeal!5!white,rounded corners=2pt] (0.38,12.56) rectangle (8.72,13.38);
+\fill[agvTeal!65!white,rounded corners=1pt] (0.38,12.56) rectangle (0.48,13.38);
+\node[anchor=west,text=agvTeal!80!black,font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont]
+  at (0.60,12.76) {Same-workshop};
+
+% Time axis
+\draw[steel,line width=0.5pt,-{Latex[length=1.25mm,width=0.9mm]}] (3.15,9.72) -- (8.62,9.72);
+\foreach \x/\t in {3.15/0, 4.85/20, 6.55/40, 8.25/60} {
+  \draw[edge!75,line width=0.35pt] (\x,9.72) -- (\x,13.34);
+  \draw[steel,line width=0.45pt] (\x,9.72) -- (\x,9.63);
+  \node[text=muted,font=\sffamily\fontsize{7.0}{8.2}\selectfont] at (\x,9.48) {\t};
+}
+\node[text=muted,font=\sffamily\fontsize{7.2}{8.4}\selectfont] at (5.70,9.24) {time (units)};
+
+% Track dividers inside Gantt area
+\draw[edge!70,line width=0.32pt] (3.15,10.90) -- (8.62,10.90);
+\draw[edge!70,line width=0.32pt] (3.15,11.64) -- (8.62,11.64);
+\draw[edge,dashed,line width=0.45pt] (0.38,12.47) -- (8.72,12.47);
+
+% Row labels
+\node[anchor=west] at (0.60,10.56) {source AGV};
+\node[anchor=west] at (0.60,11.27) {transfer ($u_1{\to}u_2$)};
+\node[anchor=west] at (0.60,12.01) {target AGV};
+\node[anchor=west] at (0.60,13.06) {single AGV};
+
+% Cross-workshop bars (scale: 20 units = 1.70 cm -> 1 unit = 0.085 cm)
+% 0..12 empty -> 3.15..4.17 ; 12..30 loaded -> 4.17..5.70
+\draw[machOrange,line width=0.55pt,dashed,fill=machOrange!14!white,rounded corners=1.2pt]
+  (3.15,10.36) rectangle (4.17,10.74);
+\fill[opBlue!36!white,draw=opBlue,line width=0.5pt,rounded corners=1.2pt]
+  (4.17,10.36) rectangle (5.70,10.74);
+
+% 30..40 transfer -> 5.70..6.55
+\fill[agvTeal!52!white,draw=agvTeal!90!black,line width=0.5pt,rounded corners=1.2pt]
+  (5.70,11.08) rectangle (6.55,11.46);
+
+% 40..50 wait -> 6.55..7.40 ; 50..62 loaded -> 7.40..8.42
+\fill[paper,draw=steel!70,line width=0.45pt,rounded corners=1.2pt]
+  (6.55,11.82) rectangle (7.40,12.20);
+\pic[scale=0.30] at (6.75,12.01) {clock};
+\node[anchor=west,text=muted,font=\sffamily\fontsize{6.2}{7.2}\selectfont] at (6.91,12.01) {wait};
+\fill[opBlue!36!white,draw=opBlue,line width=0.5pt,rounded corners=1.2pt]
+  (7.40,11.82) rectangle (8.42,12.20);
+
+% Same-workshop bars: 0..10 empty -> 3.15..4.00 ; 10..28 loaded -> 4.00..5.53
+\draw[machOrange,line width=0.55pt,dashed,fill=machOrange!14!white,rounded corners=1.2pt]
+  (3.15,12.87) rectangle (4.00,13.25);
+\fill[opBlue!36!white,draw=opBlue,line width=0.5pt,rounded corners=1.2pt]
+  (4.00,12.87) rectangle (5.53,13.25);
+
+% Step badges on bars
+\node[smallbadge] at (3.66,10.55) {1};
+\node[smallbadge] at (4.935,10.55) {2};
+\node[smallbadge] at (6.125,11.27) {3};
+\node[smallbadge] at (7.91,12.01) {4};
+\node[smallbadge] at (3.575,13.06) {1};
+\node[smallbadge] at (4.765,13.06) {2};
+
+% ================= (c) Decisions and objective =================
+\node[title] at (9.40,8.85) {(c) Decisions and objective};
+
+% Rule selector container
+\draw[draw=ruleGold!65!white,line width=0.55pt,fill=ruleGold!10!white,rounded corners=3.5pt]
+  (9.40,9.08) rectangle (18.20,9.96);
+\node[text=ruleGold!72!black,font=\sffamily\bfseries\fontsize{7.2}{8.4}\selectfont]
+  at (13.80,9.28) {Rule selector agent};
+
+% Rule chips: 3 job (opBlue), 4 machine (machOrange), 3 AGV (agvTeal)
+% Symmetric centers: 10.65, 13.80, 16.95 (larger print-legible 6.0pt labels)
+\foreach \x/\t/\sel in {9.91/EFT/0, 10.65/LWR/1, 11.39/MWR/0} {
+  \ifnum\sel=1
+    \fill[opBlue!26!white,draw=opBlue,line width=0.55pt,rounded corners=1.5pt] (\x-0.34,9.46) rectangle (\x+0.34,9.82);
+    \node[text=opBlue!75!black,font=\sffamily\bfseries\fontsize{6.1}{7.0}\selectfont] at (\x,9.64) {\t};
+  \else
+    \fill[white,draw=opBlue!50!white,line width=0.4pt,rounded corners=1.5pt] (\x-0.34,9.46) rectangle (\x+0.34,9.82);
+    \node[text=muted,font=\sffamily\fontsize{6.1}{7.0}\selectfont] at (\x,9.64) {\t};
+  \fi
+}
+\foreach \x/\t/\sel in {12.69/SPT/0, 13.43/LPE/0, 14.17/STT/1, 14.91/MRT/0} {
+  \ifnum\sel=1
+    \fill[machOrange!26!white,draw=machOrange,line width=0.55pt,rounded corners=1.5pt] (\x-0.34,9.46) rectangle (\x+0.34,9.82);
+    \node[text=machOrange!75!black,font=\sffamily\bfseries\fontsize{6.1}{7.0}\selectfont] at (\x,9.64) {\t};
+  \else
+    \fill[white,draw=machOrange!50!white,line width=0.4pt,rounded corners=1.5pt] (\x-0.34,9.46) rectangle (\x+0.34,9.82);
+    \node[text=muted,font=\sffamily\fontsize{6.1}{7.0}\selectfont] at (\x,9.64) {\t};
+  \fi
+}
+\foreach \x/\t/\sel in {16.15/NEAR/1, 16.95/EARLY/0, 17.75/LEAST/0} {
+  \ifnum\sel=1
+    \fill[agvTeal!26!white,draw=agvTeal,line width=0.55pt,rounded corners=1.5pt] (\x-0.38,9.46) rectangle (\x+0.38,9.82);
+    \node[text=agvTeal!75!black,font=\sffamily\bfseries\fontsize{5.9}{6.8}\selectfont] at (\x,9.64) {\t};
+  \else
+    \fill[white,draw=agvTeal!50!white,line width=0.4pt,rounded corners=1.5pt] (\x-0.38,9.46) rectangle (\x+0.38,9.82);
+    \node[text=muted,font=\sffamily\fontsize{5.9}{6.8}\selectfont] at (\x,9.64) {\t};
+  \fi
+}
+
+% Prior arrows down to 3 shop agent cards
+\draw[priorar] (10.65,9.96) -- (10.65,10.26);
+\draw[priorar] (13.80,9.96) -- (13.80,10.26);
+\draw[priorar] (16.95,9.96) -- (16.95,10.26);
+
+% Three shop agent mini-cards (symmetric around 13.80)
+\draw[draw=opBlue!65!white,fill=opBlue!7!white,line width=0.5pt,rounded corners=3pt]
+  (9.63,10.26) rectangle (11.67,11.08);
+\pic[scale=0.68] at (10.65,10.57) {operation};
+\node[text=opBlue!75!black,font=\sffamily\bfseries\fontsize{7.0}{8.2}\selectfont] at (10.65,10.92) {operation};
+
+\draw[draw=machOrange!65!white,fill=machOrange!7!white,line width=0.5pt,rounded corners=3pt]
+  (12.78,10.26) rectangle (14.82,11.08);
+\pic[scale=0.56] at (13.80,10.57) {machineM};
+\node[text=machOrange!75!black,font=\sffamily\bfseries\fontsize{7.0}{8.2}\selectfont] at (13.80,10.92) {machine};
+
+\draw[draw=agvTeal!65!white,fill=agvTeal!7!white,line width=0.5pt,rounded corners=3pt]
+  (15.93,10.26) rectangle (17.97,11.08);
+\pic[scale=0.60] at (16.95,10.57) {agvT};
+\node[text=agvTeal!75!black,font=\sffamily\bfseries\fontsize{7.0}{8.2}\selectfont] at (16.95,10.92) {AGV};
+
+% Arrows into joint action
+\draw[ar] (10.65,11.08) -- (10.65,11.32);
+\draw[ar] (13.80,11.08) -- (13.80,11.32);
+\draw[ar] (16.95,11.08) -- (16.95,11.32);
+
+% Joint action bar
+\draw[draw=steel!75,line width=0.55pt,fill=steel!12!white,rounded corners=4pt]
+  (10.00,11.32) rectangle (17.60,11.66);
+\node[font=\sffamily\bfseries\fontsize{7.4}{8.6}\selectfont] at (13.80,11.49) {Joint action $a_t = (a^{\mathrm{job}}_t, a^{\mathrm{mach}}_t, a^{\mathrm{agv}}_t)$};
+
+\draw[ar] (13.80,11.66) -- (13.80,11.88);
+
+% Mini-schedule Gantt
+\draw[draw=edge,line width=0.45pt,fill=paper,rounded corners=2.5pt]
+  (10.00,11.88) rectangle (17.60,12.44);
+\node[anchor=west,text=muted,font=\sffamily\fontsize{6.8}{8.0}\selectfont] at (10.14,12.04) {$S_1$};
+\node[anchor=west,text=muted,font=\sffamily\fontsize{6.8}{8.0}\selectfont] at (10.14,12.29) {$S_2$};
+\fill[opBlue!34!white,draw=opBlue!80,line width=0.3pt,rounded corners=0.8pt] (10.66,11.97) rectangle (12.10,12.10);
+\fill[machOrange!38!white,draw=machOrange!80,line width=0.3pt,rounded corners=0.8pt] (12.30,11.97) rectangle (13.74,12.10);
+\fill[opBlue!34!white,draw=opBlue!80,line width=0.3pt,rounded corners=0.8pt] (13.94,11.97) rectangle (15.38,12.10);
+\fill[agvTeal!36!white,draw=agvTeal!80,line width=0.3pt,rounded corners=0.8pt] (15.58,11.97) rectangle (17.32,12.10);
+
+\fill[machOrange!38!white,draw=machOrange!80,line width=0.3pt,rounded corners=0.8pt] (10.66,12.22) rectangle (12.26,12.35);
+\fill[agvTeal!36!white,draw=agvTeal!80,line width=0.3pt,rounded corners=0.8pt] (12.46,12.22) rectangle (14.00,12.35);
+\fill[opBlue!34!white,draw=opBlue!80,line width=0.3pt,rounded corners=0.8pt] (14.20,12.22) rectangle (15.74,12.35);
+\fill[machOrange!38!white,draw=machOrange!80,line width=0.3pt,rounded corners=0.8pt] (15.94,12.22) rectangle (17.32,12.35);
+
+% Subtle connector from schedule to 4 objective terms
+\draw[ar] (13.80,12.44) -- (13.80,12.66);
+
+% Four objective term chips
+\foreach \x in {10.80, 12.80, 14.80, 16.80} {
+  \draw[draw=edge,line width=0.45pt,fill=white,rounded corners=2.5pt]
+    (\x-0.84,12.68) rectangle (\x+0.84,13.40);
+}
+\pic[scale=0.50] at (10.80,12.92) {clock};
+\node at (10.80,13.22) {$C_{\max}$};
+
+\pic[scale=0.52] at (12.80,12.92) {battery};
+\node at (12.80,13.22) {$\bar{E}_{\mathrm{proc}}$};
+
+\pic[scale=0.50] at (14.80,12.92) {pause};
+\node at (14.80,13.22) {$E_{\mathrm{idle}}$};
+
+\pic[scale=0.52] at (16.80,12.92) {tec};
+\node at (16.80,13.22) {$T_{\mathrm{trans}}$};
 
 \end{tikzpicture}
 \end{document}

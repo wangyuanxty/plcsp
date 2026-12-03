@@ -1,103 +1,111 @@
-\documentclass[tikz,border=4pt]{standalone}
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 
-% Neutral structure and saturated semantic accents
+% Unified publication palette (harmonized with Fig. 1)
 \definecolor{ink}{HTML}{142539}
 \definecolor{muted}{HTML}{485A70}
 \definecolor{steel}{HTML}{38556F}
-\definecolor{edge}{HTML}{AABCCB}
-\definecolor{paper}{HTML}{F4F8FC}
+\definecolor{edge}{HTML}{B8C7D6}
+\definecolor{paper}{HTML}{F6F9FC}
 
-\definecolor{opBlue}{HTML}{0079D1}
-\definecolor{machOrange}{HTML}{E96B0B}
-\definecolor{agvTeal}{HTML}{00A38D}
-\definecolor{ruleGold}{HTML}{BC8500}
-\definecolor{creditGreen}{HTML}{149153}
-\definecolor{trainViolet}{HTML}{7951C6}
+\definecolor{opBlue}{HTML}{0072B2}
+\definecolor{machOrange}{HTML}{D96B08}
+\definecolor{agvTeal}{HTML}{009E73}
+\definecolor{ruleGold}{HTML}{B87D00}
+\definecolor{creditGreen}{HTML}{15844E}
+\definecolor{trainViolet}{HTML}{6E4BB8}
 
 \tikzset{
   every node/.style={text=ink,align=center,inner sep=1pt},
-  body/.style={font=\sffamily\fontsize{9}{10.8}\selectfont},
-  small/.style={font=\sffamily\fontsize{7.8}{9.2}\selectfont},
-  heading/.style={font=\sffamily\bfseries\fontsize{9}{10.8}\selectfont},
+  body/.style={font=\sffamily\fontsize{8.8}{10.4}\selectfont},
+  small/.style={font=\sffamily\fontsize{7.6}{9.0}\selectfont},
+  micro/.style={font=\sffamily\fontsize{6.8}{8.0}\selectfont},
+  heading/.style={font=\sffamily\bfseries\fontsize{8.8}{10.4}\selectfont},
   panel title/.style={
-    anchor=west,font=\sffamily\bfseries\fontsize{11}{13}\selectfont
+    anchor=west,font=\sffamily\bfseries\fontsize{10.6}{12.4}\selectfont
   },
   card/.style={
-    draw=edge,fill=paper,line width=.5pt,rounded corners=3pt
+    draw=edge,fill=paper,line width=.55pt,rounded corners=3.5pt
   },
   agent frame/.style={
-    draw=edge,line width=.45pt,rounded corners=4pt
+    draw=edge,fill=white,line width=.5pt,rounded corners=4pt
   },
   module/.style={
     draw=steel!65,fill=white,line width=.5pt,rounded corners=2.5pt
   },
-  emphasis/.style={module,draw=steel,fill=steel!7!white},
+  emphasis/.style={module,draw=steel!85,fill=steel!8!white,line width=.6pt},
   agent lane/.style={
-    draw=#1!72!white,fill=#1!20!white,
-    line width=.6pt,rounded corners=3pt
+    draw=#1!65!white,fill=#1!11!white,
+    line width=.6pt,rounded corners=3.5pt
   },
   agent box/.style={
-    module,draw=#1!82!white,fill=#1!15!white
+    module,draw=#1!78!white,fill=#1!12!white
   },
   rule chip/.style={
-    draw=#1!76!white,fill=#1!27!white,
-    line width=.55pt,rounded corners=5pt
+    draw=#1!72!white,fill=#1!22!white,
+    line width=.55pt,rounded corners=4.5pt
   },
-  tip/.style={-{Latex[length=1.4mm,width=1.0mm]}},
-  flow/.style={tip,draw=steel,line width=.55pt},
+  tip/.style={-{Latex[length=1.45mm,width=1.0mm]}},
+  flow/.style={tip,draw=steel,line width=.6pt},
   prior/.style={
-    tip,draw=ruleGold!88!black,line width=.65pt,
-    dash pattern=on 2.4pt off 1.55pt
+    tip,draw=ruleGold!90!black,line width=.7pt,
+    dash pattern=on 2.4pt off 1.5pt
   },
   cost/.style={
-    tip,draw=ruleGold!88!black,line width=.75pt,densely dotted
+    tip,draw=ruleGold!90!black,line width=.8pt,densely dotted
   },
-  credit/.style={tip,draw=creditGreen,line width=.7pt},
+  credit/.style={tip,draw=creditGreen,line width=.72pt},
   creditback/.style={credit,dashed},
-  train loop/.style={tip,draw=trainViolet,line width=.6pt,dashed}
+  train loop/.style={tip,draw=trainViolet,line width=.65pt,dashed}
 }
 
-% Arguments: row centre, agent name, accent colour.
-\newcommand{\CandidateCard}[3]{%
-  \draw[agent box=#3] (.49,#1-.48) rectangle (3.03,#1+.48);
-  \node[small,anchor=west,text=#3!68!black,inner sep=0pt]
-    at (.63,#1-.17) {\textbf{#2 tokens}};
-  \foreach \k in {0,1,2,3,4}{%
-    \draw[fill=#3!36!white,draw=#3,line width=.35pt]
-      (.65+.25*\k,#1+.10) rectangle (.80+.25*\k,#1+.25);
+% Candidate token card in left column
+% Arguments: row centre y, agent name, accent colour, set-size note
+\newcommand{\CandidateCard}[4]{%
+  \draw[agent box=#3] (.34,#1-.46) rectangle (3.24,#1+.46);
+  \node[small,anchor=west,text=#3!72!black,inner sep=0pt]
+    at (.50,#1-.17) {\textbf{#2 tokens}};
+  \foreach \k in {0,1,2}{%
+    \draw[fill=#3!36!white,draw=#3!90!black,line width=.35pt,rounded corners=.6pt]
+      (.52+.23*\k,#1+.08) rectangle (.67+.23*\k,#1+.24);
   }
-  \node[small,anchor=west,text=muted] at (1.92,#1+.17) {\ldots};
+  \node[micro,anchor=west,text=muted,inner sep=0pt] at (1.22,#1+.16) {\ldots\,#4};
 }
 
-% Arguments: row centre, accent colour, caption offset.
-\newcommand{\Scores}[3]{%
+% Masked softmax score bars
+% Arguments: row centre y, accent colour
+\newcommand{\Scores}[2]{%
   \foreach \barx/\barheight in {
-    10.16/.15,10.40/.20,10.64/.38,10.88/.20,11.12/.15
+    10.02/.15, 10.26/.21, 10.50/.38, 10.74/.20, 10.98/.14
   }{%
-    \draw[fill=#2!36!white,draw=#2,line width=.35pt]
+    \draw[fill=#2!34!white,draw=#2!90!black,line width=.35pt]
       (\barx-.065,#1+.19) rectangle
       (\barx+.065,#1+.19-\barheight);
   }
-  \fill[#2] (10.575,#1+.19) rectangle (10.705,#1-.19);
-  \node[small,text=muted,inner sep=0pt]
-    at (10.64,#1+#3) {masked softmax};
+  \fill[#2] (10.435,#1+.19) rectangle (10.565,#1-.19);
+  \node[micro,text=muted,inner sep=0pt]
+    at (10.50,#1+.38) {masked softmax};
 }
 
+% Action output box
+% Arguments: row centre y, agent name, accent colour
 \newcommand{\ActionBox}[3]{%
-  \draw[agent box=#3,fill=#3!32!white]
-    (11.57,#1-.29) rectangle (13.98,#1+.29);
-  \node[small,text=#3!65!black,inner sep=0pt]
-    at (12.775,#1) {\textbf{#2 action}};
+  \draw[agent box=#3,fill=#3!26!white,line width=.55pt]
+    (11.48,#1-.28) rectangle (13.94,#1+.28);
+  \node[small,text=#3!72!black,inner sep=0pt]
+    at (12.71,#1) {\textbf{#2 action}};
 }
 
-% Arguments: row centre, repetition count, accent colour.
+% Single-stage Set Transformer encoder
+% Arguments: row centre y, repetition count, accent colour
 \newcommand{\SingleEncoder}[3]{%
-  \draw[module,draw=#3!72!white]
-    (5.97,#1-.37) rectangle (8.39,#1+.37);
-  \node[small] at (7.18,#1) {Set Transformer\\$\times #2$};
-  \draw[flow] (8.39,#1) -- (10.01,#1);
+  \draw[flow] (3.24,#1) -- (5.58,#1);
+  \draw[module,draw=#3!75!white,line width=.55pt]
+    (5.58,#1-.36) rectangle (8.34,#1+.36);
+  \node[small] at (6.96,#1) {Set Transformer\\$\times #2$};
+  \draw[flow] (8.34,#1) -- (9.86,#1);
 }
 
 \colorlet{opBlue }{opBlue}
@@ -106,176 +114,183 @@
 \colorlet{ruleGold }{ruleGold}
 \colorlet{creditGreen }{creditGreen}
 \colorlet{trainViolet }{trainViolet}
+
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=-1cm,body]
 
 % ================= (a) Four agents and credit flow =================
-\node[panel title] at (.30,.34) {(a) Four agents and credit flow};
+\node[panel title] at (.16,.32) {(a) Four agents and credit flow};
 
-% State and candidates
-\draw[card] (.30,.91) rectangle (3.22,8.99);
-\node[heading] at (1.76,2.18) {State and\\candidates};
+% Left column: State and candidates
+\draw[card] (.16,.86) rectangle (3.42,9.24);
+\node[heading] at (1.79,1.22) {State \& candidates};
 
-% Rule selector
-\draw[card,draw=ruleGold!60!white,fill=ruleGold!13!white]
-  (3.46,.91) rectangle (14.20,2.42);
-\node[heading] at (8.83,1.26) {Rule selector agent};
+% Top-level state chip (feeds Rule selector agent)
+\draw[agent box=ruleGold,fill=ruleGold!12!white]
+  (.34,1.52) rectangle (3.24,2.24);
+\node[small,text=ruleGold!72!black] at (1.79,1.75) {\textbf{Top-level state} $z_k$};
+\node[micro,text=muted] at (1.79,2.04) {18-D, every $\Delta T$ steps};
+\draw[flow] (3.24,1.88) -- (3.64,1.88);
+
+% Rule selector agent
+\draw[card,draw=ruleGold!65!white,fill=ruleGold!11!white]
+  (3.64,.86) rectangle (14.26,2.42);
+\node[heading,text=ruleGold!75!black] at (8.95,1.22) {Rule selector agent};
 
 \foreach \x/\ruletext/\accent in {
-  5.78/{3 job rules}/opBlue,
-  8.83/{4 machine rules}/machOrange,
-  11.88/{3 AGV rules}/agvTeal
+  5.72/{3 job rules}/opBlue,
+  8.95/{4 machine rules}/machOrange,
+  12.18/{3 AGV rules}/agvTeal
 }{%
   \draw[rule chip=\accent]
-    (\x-1.24,1.64) rectangle (\x+1.24,2.16);
-  \node[small,text=\accent!68!black]
-    at (\x,1.90) {\textbf{\ruletext}};
+    (\x-1.26,1.58) rectangle (\x+1.26,2.14);
+  \node[small,text=\accent!72!black]
+    at (\x,1.86) {\textbf{\ruletext}};
 }
 
-% Per-agent costs: three separate boxes with more vertical space
-\draw[card] (14.77,.91) rectangle (19.05,3.86);
-\node[heading] at (16.91,1.26) {Per-agent costs};
+% Per-agent costs card (top right)
+\draw[card] (14.92,.86) rectangle (19.30,3.88);
+\node[heading] at (17.11,1.22) {Per-agent costs};
 
 \foreach \y/\agent/\terms/\accent in {
-  1.96/Operation/{makespan + idle}/opBlue,
-  2.68/Machine/{PEC + transport}/machOrange,
+  1.92/Operation/{makespan + idle}/opBlue,
+  2.66/Machine/{PEC + transport}/machOrange,
   3.40/AGV/{transport + delay}/agvTeal
 }{%
   \draw[agent box=\accent]
-    (14.94,\y-.23) rectangle (18.88,\y+.23);
-  \node[small,anchor=west,inner sep=0pt] at (15.09,\y)
-    {\textcolor{\accent!68!black}{\textbf{\agent:}}\enspace\terms};
+    (15.10,\y-.24) rectangle (19.12,\y+.24);
+  \node[small,anchor=west,inner sep=0pt] at (15.26,\y)
+    {\textcolor{\accent!72!black}{\textbf{\agent:}}\enspace\terms};
 }
-\draw[cost] (14.77,1.90) -- (14.20,1.90);
+\draw[cost] (14.92,1.88) -- (14.26,1.88);
+\node[micro,text=ruleGold!78!black] at (14.59,1.66) {$\Delta c_k$};
 
-% Shared rule prior and dispatch lanes
-\draw[agent frame] (3.46,2.95) rectangle (14.20,8.99);
-\draw[prior] (8.83,2.42) -- (8.83,2.95);
-\node[small,anchor=west,text=ruleGold!68!black] at (8.99,2.68)
-  {Rule priors to dispatch agents};
+% Dispatch agents outer frame
+\draw[agent frame] (3.64,2.98) rectangle (14.26,9.24);
+\draw[prior] (8.95,2.42) -- (8.95,2.98);
+\node[small,anchor=west,text=ruleGold!78!black] at (9.12,2.70)
+  {Rule priors ($+\alpha b_i$) to dispatch agents};
 
-\foreach \y/\agent/\accent in {
-  3.88/Operation/opBlue,
-  5.88/Machine/machOrange,
-  7.96/AGV/agvTeal
+% Three dispatch agent lanes (top-left lane labels -> generous flow room)
+\foreach \ytop/\ybot/\agent/\accent in {
+  3.16/4.98/Operation agent/opBlue,
+  5.18/7.06/Machine agent/machOrange,
+  7.26/9.06/AGV agent/agvTeal
 }{%
   \draw[agent lane=\accent]
-    (3.62,\y-.80) rectangle (14.04,\y+.86);
-  \node[heading,anchor=west,align=left,
-        text=\accent!68!black,inner sep=0pt]
-    at (3.72,\y) {\agent\\agent};
-  \draw[flow] (3.03,\y) -- (3.62,\y);
-  \draw[flow] (11.26,\y) -- (11.57,\y);
+    (3.82,\ytop) rectangle (14.08,\ybot);
+  \node[small,anchor=west,text=\accent!75!black,inner sep=0pt]
+    at (4.00,\ytop+.24) {\textbf{\agent}};
 }
 
-\CandidateCard{3.88}{Operation}{opBlue}
-\CandidateCard{5.88}{Machine}{machOrange}
-\CandidateCard{7.96}{AGV}{agvTeal}
+% Candidate token cards aligned to each flow row
+\CandidateCard{4.20}{Operation}{opBlue}{($n_j$ ops)}
+\CandidateCard{6.16}{Machine}{machOrange}{($3M$ views)}
+\CandidateCard{8.26}{AGV}{agvTeal}{($|\mathcal{A}_w|$ AGVs)}
 
-% Operation agent
-\SingleEncoder{3.88}{2}{opBlue}
-\Scores{3.88}{opBlue}{.48}
-\ActionBox{3.88}{Operation}{opBlue}
+% ---- Operation agent flow (y = 4.20) ----
+\SingleEncoder{4.20}{2}{opBlue}
+\Scores{4.20}{opBlue}
+\draw[flow] (11.14,4.20) -- (11.48,4.20);
+\ActionBox{4.20}{Operation}{opBlue}
 
-% Machine agent
-\draw[module,draw=machOrange!72!white]
-  (5.12,5.51) rectangle (7.17,6.25);
-\node[small,inner sep=0pt] at (6.145,5.88)
-  {Set Transformer\\$\times 1$};
-\node[small,text=muted,inner sep=0pt] at (6.145,6.49)
-  {Within machine};
-\draw[flow] (7.17,5.88) -- (7.41,5.88);
+% ---- Machine agent flow (y = 6.16) — two-stage encoder: x1 within, x3 across ----
+\draw[flow] (3.24,6.16) -- (4.30,6.16);
+\draw[module,draw=machOrange!75!white,line width=.55pt]
+  (4.30,5.80) rectangle (6.68,6.52);
+\node[small] at (5.49,6.16) {Set Transformer\\$\times 1$};
+\node[micro,text=muted] at (5.49,6.76) {Within machine};
+\draw[flow] (6.68,6.16) -- (7.06,6.16);
 
-\draw[module,draw=machOrange!72!white]
-  (7.41,5.51) rectangle (9.46,6.25);
-\node[small,inner sep=0pt] at (8.435,5.88)
-  {Set Transformer\\$\times 1$};
-\node[small,text=muted,inner sep=0pt] at (8.435,6.49)
-  {Across machines};
-\draw[flow] (9.46,5.88) -- (10.02,5.88);
+\draw[module,draw=machOrange!75!white,line width=.55pt]
+  (7.06,5.80) rectangle (9.44,6.52);
+\node[small] at (8.25,6.16) {Set Transformer\\$\times 3$};
+\node[micro,text=muted] at (8.25,6.76) {Across machines};
+\draw[flow] (9.44,6.16) -- (9.86,6.16);
 
-\Scores{5.88}{machOrange}{.36}
-\ActionBox{5.88}{Machine}{machOrange}
+\Scores{6.16}{machOrange}
+\draw[flow] (11.14,6.16) -- (11.48,6.16);
+\ActionBox{6.16}{Machine}{machOrange}
 
-% AGV agent
-\SingleEncoder{7.96}{1}{agvTeal}
-\Scores{7.96}{agvTeal}{.48}
-\ActionBox{7.96}{AGV}{agvTeal}
+% ---- AGV agent flow (y = 8.26) ----
+\SingleEncoder{8.26}{1}{agvTeal}
+\Scores{8.26}{agvTeal}
+\draw[flow] (11.14,8.26) -- (11.48,8.26);
+\ActionBox{8.26}{AGV}{agvTeal}
 
-% Joint action and shop update
-\draw[emphasis] (14.69,5.29) rectangle (16.27,6.47);
-\node[heading] at (15.48,5.88) {Joint\\action};
+% ---- Joint action and Shop update ----
+\draw[emphasis] (14.86,5.56) rectangle (16.46,6.76);
+\node[heading] at (15.66,6.16) {Joint\\action};
 
-\draw[flow] (13.98,3.88) -- (14.43,3.88)
-  -- (14.43,5.57) -- (14.69,5.57);
-\draw[flow] (13.98,5.88) -- (14.69,5.88);
-\draw[flow] (13.98,7.96) -- (14.43,7.96)
-  -- (14.43,6.19) -- (14.69,6.19);
+\draw[flow] (13.94,4.20) -- (14.54,4.20) -- (14.54,5.84) -- (14.86,5.84);
+\draw[flow] (13.94,6.16) -- (14.86,6.16);
+\draw[flow] (13.94,8.26) -- (14.54,8.26) -- (14.54,6.48) -- (14.86,6.48);
 
-\draw[emphasis] (16.72,5.29) rectangle (19.05,6.47);
-\node[heading] at (17.885,5.88) {Shop update};
-\draw[flow] (16.27,5.88) -- (16.72,5.88);
-\draw[flow] (17.885,5.29) -- (17.885,3.86);
+\draw[emphasis] (16.92,5.56) rectangle (19.30,6.76);
+\node[heading] at (18.11,6.16) {Shop update};
+\draw[flow] (16.46,6.16) -- (16.92,6.16);
+\draw[flow] (18.11,5.56) -- (18.11,3.88);
 
-% Team return and group-relative advantage
-\draw[module,draw=creditGreen!75!white,fill=creditGreen!14!white]
-  (16.72,7.40) rectangle (19.05,8.52);
-\node[small,text=creditGreen!72!black] at (17.885,7.96)
-  {\textbf{Team return}\\(scalar)};
-\draw[flow] (17.885,6.47) -- (17.885,7.40);
+% ---- Team return and Group-relative advantage ----
+\draw[module,draw=creditGreen!78!white,fill=creditGreen!12!white,line width=.55pt]
+  (16.92,7.68) rectangle (19.30,8.84);
+\node[small,text=creditGreen!75!black] at (18.11,8.26)
+  {\textbf{Team return}\\(scalar $R_i$)};
+\draw[flow] (18.11,6.76) -- (18.11,7.68);
 
-\draw[card,draw=creditGreen!78!white,fill=creditGreen!23!white]
-  (3.46,9.52) rectangle (14.20,10.20);
-\node[heading,text=creditGreen!70!black] at (8.83,9.86)
-  {Group-relative advantage};
+\draw[card,draw=creditGreen!78!white,fill=creditGreen!18!white,line width=.55pt]
+  (3.64,9.80) rectangle (14.26,10.48);
+\node[heading,text=creditGreen!75!black] at (8.95,10.14)
+  {Group-relative advantage ($\hat{A}_i$, no value critic)};
 
-\draw[credit] (16.72,7.96) -- (14.65,7.96)
-  -- (14.65,9.86) -- (14.20,9.86);
-\draw[creditback] (8.83,9.52) -- (8.83,8.99);
-\node[small,anchor=west,text=creditGreen!72!black] at (8.99,9.255)
-  {Advantage to dispatch agents};
+\draw[credit] (16.92,8.26) -- (14.82,8.26) -- (14.82,10.14) -- (14.26,10.14);
+\draw[creditback] (8.95,9.80) -- (8.95,9.24);
+\node[small,anchor=west,text=creditGreen!75!black] at (9.12,9.52)
+  {Shared advantage $\hat{A}_i$ to dispatch agents};
 
 % ================= (b) Training pipeline =================
-\node[panel title] at (.30,10.79) {(b) Training pipeline};
+\node[panel title] at (.16,11.08) {(b) Training pipeline};
 
-\foreach \x/\steptext/\tint in {
-  .30/{Group sampling}/14,
-  4.12/{Rollout (8 episodes)}/14,
-  7.94/{Segment close}/14,
-  11.76/{Group-relative update}/30,
-  15.58/{PPO update}/30
+\foreach \x/\steptext/\subtext/\tint in {
+  .16/{Group sampling}/{sample $w$, $G{=}8$}/11,
+  4.07/{Rollout}/{$8$ episodes}/11,
+  7.98/{Segment close}/{$\Delta c_k$ \& returns $R_i$}/11,
+  11.89/{Group-relative update}/{shop actors / group}/22,
+  15.80/{PPO update}/{selector / episode}/22
 }{%
-  \draw[module,draw=trainViolet!72!white,fill=trainViolet!\tint!white]
-    (\x,11.26) rectangle (\x+3.47,12.20);
-  \node[text=trainViolet!72!black]
-    at (\x+1.735,11.73) {\steptext};
+  \draw[module,draw=trainViolet!75!white,fill=trainViolet!\tint!white,line width=.55pt]
+    (\x,11.54) rectangle (\x+3.50,12.54);
+  \node[small,text=trainViolet!75!black]
+    at (\x+1.75,11.88) {\textbf{\steptext}};
+  \node[micro,text=muted]
+    at (\x+1.75,12.26) {\subtext};
 }
 
-\foreach \x in {3.77,7.59,11.41,15.23}{%
-  \draw[flow] (\x,11.73) -- (\x+.35,11.73);
+\foreach \x in {3.66, 7.57, 11.48, 15.39}{%
+  \draw[flow] (\x,12.04) -- (\x+.41,12.04);
 }
-\draw[train loop] (17.315,12.20) -- (17.315,12.82)
-  -- (2.035,12.82) -- (2.035,12.20);
-\node[small,text=trainViolet!72!black] at (9.675,12.60) {Next group};
+\draw[train loop] (17.55,12.54) -- (17.55,13.12)
+  -- (1.91,13.12) -- (1.91,12.54);
+\node[small,text=trainViolet!75!black] at (9.73,12.90) {Next group};
 
 % ================= Shared legend =================
-\draw[card] (.30,13.20) rectangle (19.05,13.96);
+\draw[card] (.16,13.48) rectangle (19.30,14.22);
 
-\draw[flow] (.58,13.58) -- (1.22,13.58);
-\node[small,anchor=west] at (1.34,13.58)
+\draw[flow] (.52,13.85) -- (1.18,13.85);
+\node[small,anchor=west] at (1.30,13.85)
   {State and action flow};
 
-\draw[prior] (4.75,13.58) -- (5.39,13.58);
-\node[small,anchor=west] at (5.51,13.58)
+\draw[prior] (4.86,13.85) -- (5.52,13.85);
+\node[small,anchor=west] at (5.64,13.85)
   {Selector rule prior};
 
-\draw[cost] (8.95,13.58) -- (9.59,13.58);
-\node[small,anchor=west] at (9.71,13.58)
+\draw[cost] (9.10,13.85) -- (9.76,13.85);
+\node[small,anchor=west] at (9.88,13.85)
   {Per-agent cost feedback};
 
-\draw[credit] (13.75,13.48) -- (14.39,13.48);
-\draw[creditback] (13.75,13.68) -- (14.39,13.68);
-\node[small,anchor=west] at (14.51,13.58)
+\draw[credit] (13.98,13.75) -- (14.64,13.75);
+\draw[creditback] (13.98,13.95) -- (14.64,13.95);
+\node[small,anchor=west] at (14.76,13.85)
   {Team return / advantage feedback};
 
 \end{tikzpicture}
