@@ -147,10 +147,8 @@ which depends on the sequence through the makespan and the assignment through
 the total processing time. But it does not depend on how the gaps are distributed:
 two schedules with the same makespan and the same total processing time have
 the same idle energy. Substituting \eqref{eq:idlelinear} in
-\eqref{eq:objective}, the coefficient of the makespan is $w_1+w_2M$ and not
-$w_1$. With $(w_1,w_2)=(0.4,0.4)$ it is 2.8 at $M=6$ and 4.4 at $M=10$, so the
-nominal weights do not state the trade-off and the trade-off moves with the
-number of machines.
+\eqref{eq:objective}, the makespan enters the objective with coefficient
+$w_1+w_2M$.
 
 \subsection{Assumptions}
 

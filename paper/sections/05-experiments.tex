@@ -49,7 +49,7 @@ released files, so every method in this paper is measured on the same
 instances as the baseline of that paper. We append two arrays to each
 instance, the machine-to-station distances and the station-to-station
 transfer times that the load/unload stations require; the four original
-arrays are not modified. Each job has $M$ operations, and each operation is
+arrays are not modified. Each job has $O=M$ operations, and each operation is
 eligible on a subset of machines. The mean processing time is drawn from
 $U(1,99)$ and the mean processing power from $U(1,20)$; the value on a given
 machine is the mean multiplied by a factor from $U(0.8,1.2)$. Same-workshop
@@ -149,10 +149,9 @@ deterministic.
 
 The objective is not normalised for instance size. By
 \eqref{eq:idlelinear} the idle term is $M\Cmax-\sum t$, so the coefficient of
-the makespan is $w_1+w_2M$: 2.8 at $M=6$ and 4.4 at $M=10$. The idle term grows
-with the number of machines and the makespan rather than with the work
-content, so a larger family can score lower than a smaller one, and the
-trade-off itself moves with the number of machines. The same non-monotonicity
+the makespan enters with coefficient $w_1+w_2M$. The idle term grows with the
+number of machines and the makespan, so a larger family can score lower than
+a smaller one. The same non-monotonicity
 appears in the reference paper: Wang et al. report 732.5 at $6\times6\times2$
 and 674.5 at $10\times6\times2$ under the same objective structure. So we
 compare absolute values within a column only, never across columns.
@@ -434,9 +433,8 @@ Machine encoding behaves differently. Replacing the ST machine encoder by a
 GNN costs
 85.80 with the job encoder at ST and 128.10 with the job encoder at GNN, and
 the ordering holds in all three seeds at both job settings. For the job
-encoder we find no such main effect: its cost appears only at the GNN machine
-setting. The interaction is not small, so we do not report a
-job-encoder main effect. Machine-internal attention is a design detail inside the ST
+encoder the effect depends on the machine setting: its cost appears only at
+the GNN machine setting. Machine-internal attention is a design detail inside the ST
 machine encoder: removing it costs 47.75 (845.81 against 798.06). Only the
 $6\times6$ cells are reported under the Wang protocol; the full-protocol cells
 at $10\times6$ and $10\times10$ are in Table~\ref{tab:encoderfull}.
@@ -469,8 +467,7 @@ Swapping the job encoder from ST to GNN changes nothing: 865.01 against
 867.75, inside the seed spread exactly as in Table~\ref{tab:encoder}.
 At $10\times6$ the GNN job encoder obtains 813.42, 4.75 above the all-ST
 cell; at $10\times10$ it obtains 1829.72, 6.92 below it. The job encoder
-is a small effect whose sign depends on size, and we do not claim a main
-effect. Swapping the machine encoder to GAT costs 95.10 with the job encoder
+is a small effect whose sign depends on size. Swapping the machine encoder to GAT costs 95.10 with the job encoder
 at ST and 99.21 with it at GNN at $6\times6$, 125.83 and 111.56 at
 $10\times6$, and 416.17 and 473.04 at $10\times10$; the ordering holds in all three seeds at every size and job
 setting. Removing the machine-internal attention
@@ -526,8 +523,8 @@ with our update lower on 90, 77 and 96 of them. Across the two protocols, the
 encoder gap (all-ST to the worst cell) ranges from 96.47 to 466.12 and the
 algorithm gap from 56.02 to 280.14. At $6\times6$ and $10\times6$ the two
 effects are comparable; at $10\times10$ the machine encoder matters more than
-the choice of update, so we do not claim a general ordering between
-representation and update.
+the choice of update. The ordering between representation and update
+therefore depends on the instance size.
 
 \begin{table}[t]
 \centering
