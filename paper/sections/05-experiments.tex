@@ -464,18 +464,17 @@ ST & ST (intra0) & 845.81 & 13.30 \\
 \paragraph{Encoder under the full protocol} Table~\ref{tab:encoderfull}
 repeats the ablation with the full protocol of this paper, with the AGV agent,
 the rule selector and the station transport model enabled, at $6\times6$,
-$10\times6$ and $10\times10$. At $6\times6$ the ordering is the same as in
-Table~\ref{tab:encoder}, though the gaps differ. Swapping the job encoder from
-ST to GNN changes nothing: 865.01 against 867.75, inside the seed spread exactly
-as in Table~\ref{tab:encoder}. At $10\times6$ the all-ST cell obtains 825.20 and
-the GNN job encoder 813.42, lower by 11.78 in all three seeds; at $10\times10$
-the order reverses, 1805.45 against 1829.72. The job encoder
-is a small effect whose sign depends on size, and we do not claim a main effect.
-Swapping the machine encoder to GAT costs 95.10 with the job encoder at ST and
-99.21 with it at GNN at $6\times6$, 109.30 and 111.56 at $10\times6$, and
-447.36 and 473.04 at $10\times10$; the ordering holds in all three seeds at
-every size and job setting. Removing the machine-internal attention costs 34.26
-at $6\times6$, 36.83 at $10\times6$ and 298.60 at $10\times10$. The machine
+$10\times6$ and $10\times10$. At $6\times6$ the ordering is the same as in Table~\ref{tab:encoder}, though the gaps differ.
+Swapping the job encoder from ST to GNN changes nothing: 865.01 against
+867.75, inside the seed spread exactly as in Table~\ref{tab:encoder}.
+At $10\times6$ the GNN job encoder obtains 813.42, 4.75 above the all-ST
+cell; at $10\times10$ it obtains 1829.72, 6.92 below it. The job encoder
+is a small effect whose sign depends on size, and we do not claim a main
+effect. Swapping the machine encoder to GAT costs 95.10 with the job encoder
+at ST and 99.21 with it at GNN at $6\times6$, 125.83 and 111.56 at
+$10\times6$, and 416.17 and 473.04 at $10\times10$; the ordering holds in all three seeds at every size and job
+setting. Removing the machine-internal attention
+costs 34.26 at $6\times6$, 53.36 at $10\times6$ and 267.41 at $10\times10$. The machine
 encoder is the component that matters at every size, and its cost grows with the
 instance.
 
@@ -483,8 +482,8 @@ instance.
 \centering
 \caption{Encoder ablation under the full protocol of this paper. The intra0 rows
 remove the machine-internal attention and keep the job encoder at ST; all other
-rows keep the attention. The ST/ST row is the control of this ablation, not the
-Ours row of Table~\ref{tab:baselines}.}
+rows keep the attention. The ST/ST row repeats the Ours row of
+Table~\ref{tab:baselines}.}
 \label{tab:encoderfull}
 \small
 \setlength{\tabcolsep}{2.5pt}
@@ -498,13 +497,13 @@ $6\times6\times2$ & ST & ST & 867.75 & 11.86 \\
  & GNN & GAT & 964.22 & 20.12 \\
  & ST & ST (intra0) & 902.01 & 21.70 \\
 \midrule
-$10\times6\times2$ & ST & ST & 825.20 & 4.96 \\
+$10\times6\times2$ & ST & ST & 808.67 & 12.83 \\
  & GNN & ST & 813.42 & 6.01 \\
  & ST & GAT & 934.50 & 28.09 \\
  & GNN & GAT & 924.98 & 39.64 \\
  & ST & ST (intra0) & 862.03 & 29.45 \\
 \midrule
-$10\times10\times2$ & ST & ST & 1805.45 & 30.50 \\
+$10\times10\times2$ & ST & ST & 1836.64 & 43.45 \\
  & GNN & ST & 1829.72 & 33.04 \\
  & ST & GAT & 2252.81 & 301.85 \\
  & GNN & GAT & 2302.76 & 234.13 \\
@@ -524,7 +523,7 @@ size. A paired test over the 100 instances, with Holm correction
 over the three sizes, gives $p=9.0\times10^{-16}$ at $6\times6$,
 $p=1.4\times10^{-9}$ at $10\times6$ and $p=1.8\times10^{-16}$ at $10\times10$,
 with our update lower on 90, 77 and 96 of them. Across the two protocols, the
-encoder gap (all-ST to the worst cell) ranges from 96.47 to 497.31 and the
+encoder gap (all-ST to the worst cell) ranges from 96.47 to 466.12 and the
 algorithm gap from 56.02 to 280.14. At $6\times6$ and $10\times6$ the two
 effects are comparable; at $10\times10$ the machine encoder matters more than
 the choice of update, so we do not claim a general ordering between
@@ -702,8 +701,11 @@ case study read one seed, and say so where they are reported.
 The main experiments have no machine failures. This section adds one repair.
 For each method, the no-repair and one-repair values use the same schedule and
 simulator: PDR and RGA are replayed with a fixed-schedule simulator, and the
-policy is re-evaluated in the main environment. Only the degradation is
-compared across methods.
+policy is re-evaluated in the main environment. The no-repair values here
+therefore differ from those in Table~\ref{tab:baselines}: the replay
+simulator re-scores fixed schedules, and PDR uses a fixed rule pair rather
+than the per-family best pair. Only within-method changes are compared in
+this table.
 
 \begin{table}[t]
 \centering

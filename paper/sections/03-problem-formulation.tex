@@ -42,7 +42,7 @@ $S_{j,o}$, $C_{j,o}$ & start and completion time \\
 $\Cmax$ & makespan \\
 $\Eproc$ & mean processing energy \\
 $\Eidle$ & idle energy (idle time at unit power) \\
-$\Ttrans$ & loaded transport time \\
+$\Ttrans$ & transport cost (loaded plus weighted empty travel) \\
 $w_1,w_2,w_3$ & objective weights \\
 $F$ & weighted objective \\
 $\pi_\theta$ & joint policy \\
@@ -133,7 +133,7 @@ with $w_{1}+w_{2}+w_{3}=1$. We evaluate with $(w_1,w_2,w_3)=(0.4,0.4,0.2)$.
 During training, the weights $(w_1,w_2,w_3)$ are sampled at random and are fixed within a
 group of rollouts (Section~\ref{sec:method}).
 
-The three terms have different scales. Makespan and transport time are in
+The three terms have different scales. Makespan and transport cost are in
 time units, processing and idle energy are in energy units. The weights $(w_1,w_2,w_3)$
 set the trade-off.
 
