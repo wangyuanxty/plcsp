@@ -175,14 +175,13 @@ baseline that is tuned on the same objective.
 
 \subsection{Position of this work}
 
-The works above cover the individual elements: flexible job shop scheduling,
-AGV transport, attention encoders, and group-relative or counterfactual
-policy optimization. We study their combination in a shop with several
-workshops and one vehicle fleet per workshop. Three shop agents make the
-operation, machine, and AGV decisions at the same
-step; they share a group-relative
-advantage and use no critic; a rule selector agent sets their rule prior every
-few steps. The experiments compare the full model with rule-based,
+None of the works above schedules a multi-workshop shop in which each
+workshop operates its own fleet and a cross-workshop move requires a vehicle
+from both fleets. This setting changes the action space: the source and target
+vehicles must be chosen in the step that triggers the move. We formulate this
+problem and make the operation, machine, and AGV decisions at the same step,
+with a shared group-relative advantage and no critic; a rule selector agent
+sets the rule prior every few steps. The experiments compare the full model with rule-based,
 metaheuristic, and DRL baselines, and analyse the encoder, the
 algorithm, and the AGV agent as components. The rule selector is evaluated
 against the same model without it.
