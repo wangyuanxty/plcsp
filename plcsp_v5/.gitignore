@@ -1,0 +1,56 @@
+# Training artifacts
+trained_model/
+wandb/
+trajectory/
+logs/
+baselines/li2025/results/
+
+# Curated paper result JSONs only (ignore scratch logs, CSVs, PTs, PNGs, etc.)
+results/*
+!results/pdr_m2_trailing_agvrule3_6x6.json
+!results/pdr_m2_trailing_agvrule3_10x6.json
+!results/pdr_m2_trailing_agvrule3_10x10.json
+!results/pdr_m2_trailing_15x10.json
+!results/pdr_m2_trailing_20x6_agv9_lu3.json
+!results/rga_m2_trailing_6x6.json
+!results/rga_m2_trailing_10x6.json
+!results/rga_m2_trailing_10x10.json
+!results/rga_m2_trailing_15x10.json
+!results/rga_m2_trailing_20x6_agv9.json
+!results/rga_m2_weights_10x6_w*.json
+!results/rga_m2_10x10_w*.json
+!results/cross_size_zeroshot.json
+!results/repair_fair_6x6.json
+!results/repair_fair_10x6.json
+!results/repair_fair_10x10.json
+!results/stat_tests_main.json
+
+# Data and model weights
+*.pkl
+*.pth
+*.pt
+
+# Run logs
+training_log*.txt
+testing_log*.txt
+*_run.log
+*.log
+
+# Queue configs, scripts, and logs
+experiment-queue*.json
+run_*.ps1
+run_*_after.sh
+queue_logs/
+
+# Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Vendored package build metadata
+graph-jsp-env/src/*.egg-info/
+
+# Instance pools and generation logs written by the generator (large, regenerable)
+instance/*_instances*.csv
+instance/*log_instance_generate*.txt

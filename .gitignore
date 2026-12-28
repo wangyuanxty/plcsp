@@ -1,0 +1,44 @@
+# ── 外部资源：体积 + 版权 + 嵌套 .git（33 个克隆各有自己的 .git）──
+third_party/
+references/
+checkpoints/
+
+# ── JobShopLab 试跑（第三方框架 + 它的 venv；用户要求落项目**根目录**）──
+# 前导 `/` 锚到仓库根，不会误伤同名子目录。见 progress-log §66。
+/jobshoplab/
+/jobshoplab-venv/
+
+# ── 归档旧版本、文档、论文稿与本地工具目录（仅保留核心代码 plcsp_v5/ 与精选结果）──
+/plcsp/
+/plcsp_v2/
+/plcsp_v3/
+/plcsp_v4/
+/docs/
+/paper/
+/GPT-Image2-Skill/
+
+# ── 生成物与缓存 ──
+__pycache__/
+*.pyc
+*.pyo
+.coverage
+.pytest_cache/
+.ruff_cache/
+
+# ── 运行日志（可重生成）──
+*_run.log
+*_run*.log
+
+# ── superpowers skill 工作区（ledger / brief / review 包，git-ignored scratch）──
+.superpowers/
+
+# ── Claude Code 本地配置与项目说明，不入库 ──
+.claude/
+CLAUDE.md
+
+# ── 编辑器/系统 ──
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+/temp/
