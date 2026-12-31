@@ -565,5 +565,41 @@
       "p": 3.1042302951154142e-12,
       "p_holm": 3.414653324626956e-11
     }
-  ]
+  ],
+  "val_selection": {
+    "15x10x2": {
+      "s1": {
+        "selected_episode": 30,
+        "val_obj_100ins_mean": 1865.6205996337637,
+        "log": "plcsp_v5/logs/T_schemeA_15M10_s1.out.log"
+      },
+      "s2": {
+        "selected_episode": 180,
+        "val_obj_100ins_mean": 1650.3235163496543,
+        "log": "plcsp_v5/logs/T_schemeA_15M10_s2.out.log"
+      },
+      "s3": {
+        "selected_episode": 200,
+        "val_obj_100ins_mean": 1558.7944465345174,
+        "log": "plcsp_v5/logs/T_schemeA_15M10_s3.out.log"
+      }
+    },
+    "20x6x3": {
+      "s1": {
+        "selected_episode": 90,
+        "val_obj_100ins_mean": 996.4421138477347,
+        "log": "plcsp_v5/logs/T_schemeA_20M6_s1.out.log"
+      },
+      "s2": {
+        "selected_episode": 150,
+        "val_obj_100ins_mean": 984.2279217390285,
+        "log": "plcsp_v5/logs/T_schemeA_20M6_s2.out.log"
+      },
+      "s3": {
+        "selected_episode": 80,
+        "val_obj_100ins_mean": 994.2928055408466,
+        "log": "plcsp_v5/logs/T_schemeA_20M6_s3_ep1_190.out.log"
+      }
+    }
+  }
 }

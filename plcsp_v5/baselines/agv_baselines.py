@@ -266,7 +266,7 @@ def decode_m2(t, p, tt, edge_info, lu_machine, lu_edge, os_seq, ms, weights=None
               agv_rule="earliest_free"):
     """M2 decoder: load/unload stations, entry transport, empty travel.
 
-    The objective counts loaded and empty AGV travel at unit power.
+    The objective counts loaded AGV travel at unit weight and empty travel at RHO_EMPTY (0.5).
     ``idle_mode`` follows ``decode``.  ``agv_rule`` selects the AGV
     dispatch rule: ``earliest_free`` (minimum free time, the historical
     default), ``nearest`` (minimum deadhead travel) or
