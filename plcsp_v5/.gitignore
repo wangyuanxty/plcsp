@@ -24,6 +24,7 @@ results/*
 !results/repair_fair_10x6.json
 !results/repair_fair_10x10.json
 !results/stat_tests_main.json
+!results/schemeA_5size_summary.json
 
 # Data and model weights
 *.pkl
